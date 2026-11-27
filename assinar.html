@@ -141,9 +141,9 @@
 
   // preços padrão (substituídos pelos do banco quando a página está ligada)
   let planos = [
-    { codigo: "BASICO", nome: "Básico", max_pcs: 1, max_clientes: 200, preco_mensal: 24.90, preco_anual: 249.00, preco_pc_extra: null },
-    { codigo: "MEDIO", nome: "Médio", max_pcs: 2, max_clientes: 1000, preco_mensal: 34.90, preco_anual: 349.00, preco_pc_extra: null },
-    { codigo: "PRO", nome: "Pro", max_pcs: 3, max_clientes: null, preco_mensal: 59.90, preco_anual: 599.00, preco_pc_extra: 9.90 },
+    { codigo: "BASICO", nome: "Básico", max_pcs: 1, max_clientes: 200, preco_mensal: 19.90, preco_anual: 199.00, preco_pc_extra: null },
+    { codigo: "MEDIO", nome: "Médio", max_pcs: 2, max_clientes: 1000, preco_mensal: 24.90, preco_anual: 249.00, preco_pc_extra: null },
+    { codigo: "PRO", nome: "Pro", max_pcs: 3, max_clientes: null, preco_mensal: 49.90, preco_anual: 499.00, preco_pc_extra: 9.90 },
   ];
   const params = new URLSearchParams(location.search);
   let anual = params.get("periodo") === "anual", escolhido = (params.get("plano") || "MEDIO").toUpperCase(), extras = 0;
