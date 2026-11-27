@@ -8,6 +8,7 @@
 <link rel="icon" href="icone-192.png">
 <title>Assine o Rewards — programa de fidelidade para lojas</title>
 <script src="config.js"></script>
+<script src="contador.js" defer></script>
 <style>
   :root { --noite: #0B1A3F; --marinho: #1B2A5A; --azul: #2340C9; --roxo: #5B2BD6; --ouro: #FDB913; --ouro2: #F59E0B;
           --texto: #0F1B3D; --texto2: #5F6987; --fundo: #F3F5FA; --verde: #0E8A55; --vermelho: #C62F3A; --borda: #DDE2EF; }
@@ -240,7 +241,7 @@
   });
 
   function mostrarPronto(j) {
-    $("okLoja").textContent = j.loja;
+    $("okLoja").textContent = j.loja; if (window.rwEvento) rwEvento("assinatura");
     $("okVenc").textContent = String(j.primeiro_vencimento).split("-").reverse().join("/");
     $("okCodigo").textContent = j.codigo;
     if (j.link_cliente) { $("okLink").href = j.link_cliente; $("okLink").textContent = j.link_cliente; } else $("okLinkLi").classList.add("oculto");

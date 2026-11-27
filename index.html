@@ -13,12 +13,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Rewards — Seus pontos</title>
 <script src="config.js"></script>
+<script src="contador.js" defer></script>
 <script>
   // Sem loja no link (nem guardada no aparelho): quem chegou aqui é visitante → página de apresentação do Rewards
   (function () {
     var loja = new URLSearchParams(location.search).get("loja");
     try { loja = loja || localStorage.getItem("rewards.loja"); } catch (e) {}
-    if (!loja) location.replace("inicio.html");
+    if (!loja) location.replace("inicio.html" + location.search + location.hash);
   })();
 </script>
 <style>

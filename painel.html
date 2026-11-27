@@ -85,6 +85,19 @@
   .codigo { margin: 10px 0; background: #0F1B3D; color: #FFE08A; font-family: Consolas, monospace; font-size: 12.5px; padding: 14px; border-radius: 12px; word-break: break-all; }
   .aviso { background: #FFF6DA; color: #7A5300; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 10px; line-height: 1.45; }
   .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--marinho); color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 700; z-index: 20; }
+
+  .visitas { margin-top: 26px; }
+  .visitas h2 { font-size: 19px; color: var(--marinho); margin-bottom: 12px; }
+  .vgrade { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-top: 14px; }
+  .vcaixa { background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 4px 16px rgba(15,27,61,.06); }
+  .vcaixa h3 { font-size: 13px; color: var(--texto2); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 12px; }
+  .barras { display: flex; align-items: flex-end; gap: 3px; height: 150px; }
+  .barras div { flex: 1; background: linear-gradient(180deg, var(--azul), var(--marinho)); border-radius: 4px 4px 0 0; min-height: 2px; position: relative; }
+  .barras div:hover::after { content: attr(data-t); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: var(--noite); color: #fff; font-size: 11px; padding: 4px 7px; border-radius: 6px; white-space: nowrap; margin-bottom: 4px; }
+  .eixo { display: flex; justify-content: space-between; font-size: 11px; color: var(--texto2); margin-top: 6px; }
+  .tab { width: 100%; border-collapse: collapse; font-size: 13.5px; } .tab td { padding: 6px 0; border-top: 1px solid var(--borda); } .tab td:last-child { text-align: right; font-weight: 800; color: var(--marinho); }
+  .funil { display: flex; flex-direction: column; gap: 10px; } .funil div { display: flex; justify-content: space-between; background: #F6F7FB; border-radius: 10px; padding: 10px 12px; } .funil b { color: var(--marinho); }
+  @media (max-width: 800px) { .vgrade { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -114,6 +127,7 @@
       <input type="text" id="busca" placeholder="Buscar loja, e-mail, CPF...">
     </div>
     <div class="lista" id="lista"></div>
+    <section class="visitas" id="visitas"></section>
   </main>
 </section>
 
@@ -192,6 +206,27 @@
         "<div>" + l.clientes + (l.max_clientes ? "/" + l.max_clientes : "") + " cli.<br><small>" + l.pcs_usados + "/" + l.max_pcs + " PC</small></div>" +
         (l.asaas_assinatura ? "<div>" + moeda(l.valor) + "<br><small>Asaas</small></div>" : "<div>—<br><small>sem cobrança</small></div>") + "</div>").join("")
         : '<div class="vazio">Nenhuma loja aqui.</div>');
+    desenharVisitas();
+  }
+
+  const NOMES_PAG = { inicio: "Página inicial", assinar: "Assinar", "como-instalar": "Como instalar", termos: "Termos", index: "Consulta do cliente" };
+  function desenharVisitas() {
+    const v = dados.visitas; if (!v) { $("visitas").innerHTML = ""; return; }
+    const n = (x) => Number(x || 0).toLocaleString("pt-BR");
+    const kpi = (t, a, b) => '<div class="kpi"><small>' + t + "</small><b>" + n(a.visitas) + "</b><span>" + n(a.pessoas) + " pessoa(s)" + (b || "") + "</span></div>";
+    const dias = v.por_dia || [], max = Math.max(1, ...dias.map((d) => d.visitas));
+    const lista = (arr, nome, vazio) => arr.length ? '<table class="tab">' + arr.map((x) => "<tr><td>" + esc(nome(x)) + "</td><td>" + n(x.visitas) + "</td></tr>").join("") + "</table>" : '<div style="color:var(--texto2)">' + vazio + "</div>";
+    const e = v.eventos || {};
+    $("visitas").innerHTML = "<h2>Visitas do site</h2>" +
+      '<div class="kpis">' + kpi("Hoje", v.hoje) + kpi("Últimos 7 dias", v.dias7) + kpi("Últimos 30 dias", v.dias30, " · " + n(v.dias30.celular) + "% no celular") + "</div>" +
+      '<div class="vgrade"><div class="vcaixa"><h3>Visitas por dia (30 dias)</h3><div class="barras">' +
+        dias.map((d) => '<div style="height:' + Math.round(100 * d.visitas / max) + '%" data-t="' + data(d.dia) + ": " + d.visitas + " visita(s), " + d.pessoas + ' pessoa(s)"></div>').join("") +
+        '</div><div class="eixo"><span>' + (dias[0] ? data(dias[0].dia) : "") + "</span><span>hoje</span></div></div>" +
+      '<div class="vcaixa"><h3>Do clique à assinatura (30 dias)</h3><div class="funil">' +
+        "<div>Cliques em “Teste grátis”<b>" + n(e.clique_assinar) + "</b></div><div>Cliques em “Baixar”<b>" + n(e.clique_baixar) + "</b></div><div>Assinaturas feitas<b>" + n(e.assinatura) + "</b></div></div></div>" +
+      '<div class="vcaixa"><h3>Páginas mais vistas</h3>' + lista(v.paginas || [], (x) => NOMES_PAG[x.pagina] || x.pagina, "Sem visitas ainda.") + "</div>" +
+      '<div class="vcaixa"><h3>De onde vieram</h3>' + lista(v.origens || [], (x) => x.origem === "direto" ? "Direto / app (link digitado, WhatsApp, Instagram app)" : x.origem, "Sem visitas ainda.") + "</div>" +
+      '<div class="vcaixa" style="grid-column:1/-1"><h3>Consultas de clientes por loja (30 dias)</h3>' + lista(v.consultas || [], (x) => x.loja + " · " + x.pessoas + " pessoa(s)", "Nenhum cliente consultou pontos ainda.") + "</div></div>";
   }
   $("abas").onclick = (e) => { const b = e.target.closest("[data-aba]"); if (b) { aba = b.dataset.aba; desenhar(); } };
   $("lista").onclick = (e) => { const l = e.target.closest("[data-loja]"); if (l) abrirLoja(Number(l.dataset.loja)); };
