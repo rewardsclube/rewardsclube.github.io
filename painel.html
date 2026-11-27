@@ -223,7 +223,7 @@
       (l.periodicidade === "ANUAL" ? " selected" : "") + '>Anual</option></select></div></div><label>PCs extras (só no Pro)</label><input type="number" id="numExtras" min="0" max="10" value="' + l.pcs_extras + '">' +
       '<div class="botoes" style="margin-top:10px"><button class="btn" id="btnPlano">Salvar plano</button></div>' +
       (l.asaas_assinatura ? '<div class="aviso">Mudar o plano também muda o valor da assinatura no Asaas, inclusive da fatura em aberto.</div>' : "") + "</div>" +
-      '<div class="secao"><h3>Acesso</h3><div class="botoes"><button class="btn claro" id="btnCodigo">Gerar código novo</button><button class="btn claro" id="btnPcs">Liberar vagas de computador</button></div>' +
+      '<div class="secao"><h3>Acesso</h3><div class="botoes"><button class="btn claro" id="btnCodigo">Gerar código novo</button><button class="btn claro" id="btnPcs">Liberar vagas de computador</button><button class="btn claro" id="btnSenha">Redefinir senha do admin</button></div>' +
       '<div id="saidaCodigo"></div></div>' +
       '<div class="secao"><div class="botoes">' + (l.status === "CANCELADA" ? '<button class="btn" id="btnReativar">Reativar loja</button>' : '<button class="btn perigo" id="btnCancelar">Cancelar assinatura</button>') + "</div></div>");
 
@@ -239,6 +239,11 @@
     $("btnPcs").onclick = async () => {
       if (!confirm("Liberar todas as vagas de computador de " + l.nome + "? Cada computador ocupa a vaga de novo quando abrir o programa.")) return;
       try { const r = await chamar({ acao: "liberar_computadores", loja: id }); toast(r.liberados + " vaga(s) liberada(s)."); await carregar(); abrirLoja(id); } catch (e) { toast(e.message); }
+    };
+    $("btnSenha").onclick = async () => {
+      if (!confirm("Voltar a senha do administrador de " + l.nome + " para \"admin\"?\n\nUse quando o lojista esqueceu a senha e não tem o código de conexão. Ao entrar com \"admin\", o programa obriga a criar uma senha nova.")) return;
+      try { const r = await chamar({ acao: "redefinir_senha", loja: id }); $("saidaCodigo").innerHTML = '<div class="aviso">Pronto! Peça para o lojista entrar com usuário <b>' + esc(r.login) + '</b> e senha <b>admin</b>. O programa vai pedir uma senha nova.</div>'; }
+      catch (e) { toast(e.message); }
     };
     $("btnCodigo").onclick = async () => {
       if (!confirm("Gerar um código novo para " + l.nome + "?\n\nO código antigo PARA DE FUNCIONAR: todos os computadores da loja vão pedir o código novo ao abrir.")) return;
