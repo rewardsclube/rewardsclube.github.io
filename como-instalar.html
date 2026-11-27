@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1A3F">
+<title>Como instalar o Rewards — passo a passo</title>
+<meta name="description" content="Passo a passo para instalar o Rewards no Windows e conectar o computador à sua loja.">
+<link rel="icon" href="icone-192.png">
+<script src="config.js"></script>
+<style>
+  :root { --noite: #0B1A3F; --marinho: #1B2A5A; --azul: #2340C9; --roxo: #5B2BD6; --ouro: #FDB913; --ouro2: #F59E0B;
+          --texto: #0F1B3D; --texto2: #5F6987; --fundo: #F5F7FC; --verde: #0E8A55; --borda: #E3E7F2; --win: #0063B1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--texto); background: var(--fundo); line-height: 1.55; }
+  a { color: var(--azul); }
+  .topo { background: linear-gradient(140deg, var(--noite), #13246E 60%, #1E36B0); color: #fff; padding: 20px 0 110px; }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  .barra { display: flex; align-items: center; gap: 16px; }
+  .barra img { height: 32px; }
+  .barra .sp { flex: 1; }
+  .barra a { color: #D6DDF7; text-decoration: none; font-weight: 700; font-size: 14.5px; }
+  .topo h1 { font-size: clamp(28px, 4.4vw, 42px); letter-spacing: -.8px; line-height: 1.12; margin: 44px 0 10px; }
+  .topo p { color: #D2DAF6; font-size: 17.5px; max-width: 640px; }
+
+  .download { background: #fff; border-radius: 22px; padding: 22px 24px; margin-top: -72px; box-shadow: 0 18px 40px rgba(15,27,61,.12); display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .download .ic { width: 54px; height: 54px; border-radius: 16px; background: #E2F7EC; color: var(--verde); display: grid; place-items: center; flex: none; }
+  .download .ic svg { width: 28px; height: 28px; }
+  .download .txt { flex: 1; min-width: 220px; }
+  .download b { font-size: 17px; display: block; }
+  .download span { color: var(--texto2); font-size: 14.5px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 13px; padding: 13px 20px; font-weight: 800; font-size: 15px; text-decoration: none; border: 0; cursor: pointer;
+         background: linear-gradient(90deg, var(--ouro), var(--ouro2)); color: var(--noite); box-shadow: 0 8px 20px rgba(245,158,11,.3); }
+  .btn svg { width: 18px; height: 18px; }
+
+  .req { display: flex; gap: 10px 26px; flex-wrap: wrap; color: var(--texto2); font-size: 14px; font-weight: 600; margin: 18px 4px 0; }
+  .req span::before { content: "✓ "; color: var(--verde); font-weight: 900; }
+
+  .passos { margin: 40px 0 20px; counter-reset: p; }
+  .passo { background: #fff; border-radius: 22px; padding: 26px; margin-bottom: 18px; display: grid; grid-template-columns: 56px 1fr; gap: 18px; border: 1px solid var(--borda); }
+  .num { counter-increment: p; width: 46px; height: 46px; border-radius: 14px; background: var(--marinho); color: #fff; font-weight: 900; font-size: 20px; display: grid; place-items: center; }
+  .num::before { content: counter(p); }
+  .passo h2 { font-size: 20px; margin-bottom: 6px; letter-spacing: -.2px; }
+  .passo p, .passo li { color: #2A3557; font-size: 16px; }
+  .passo ol, .passo ul { margin: 8px 0 0 20px; }
+  .passo li { margin-bottom: 4px; }
+  .figura { margin-top: 16px; display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  .figura figure { flex: 1; min-width: 240px; }
+  .figura figcaption { color: var(--texto2); font-size: 13.5px; margin-top: 6px; }
+  .figura img { width: 100%; border-radius: 12px; border: 1px solid var(--borda); display: block; }
+  .dica { background: #FFF6DA; color: #7A5300; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; margin-top: 14px; }
+  .ok { background: #E2F7EC; color: #0B5E3B; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; margin-top: 14px; }
+  kbd { background: #EEF1F8; border: 1px solid #D9DEEC; border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; font-family: inherit; font-size: 14px; font-weight: 700; }
+  @media (max-width: 600px) { .passo { grid-template-columns: 1fr; } }
+
+  /* ilustrações feitas em HTML (para combinar com o que aparece no Windows) */
+  .win { background: var(--win); color: #fff; border-radius: 8px; padding: 18px 18px 14px; font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; line-height: 1.45; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+  .win h4 { font-size: 21px; font-weight: 400; margin-bottom: 10px; }
+  .win u { color: #fff; font-weight: 600; text-decoration: underline; outline: 3px solid var(--ouro); outline-offset: 3px; border-radius: 2px; }
+  .win .rodape-win { display: flex; justify-content: flex-end; margin-top: 46px; }
+  .win .bt { background: #fff; color: #000; padding: 6px 18px; font-weight: 600; font-size: 12.5px; }
+  .assist { background: #fff; border-radius: 8px; overflow: hidden; display: grid; grid-template-columns: 34% 1fr; border: 1px solid #CED4E4; box-shadow: 0 10px 24px rgba(0,0,0,.12); font-family: "Segoe UI", system-ui, sans-serif; }
+  .assist .lado { background: linear-gradient(#1E36B0, #0B1A3F); display: grid; place-items: center; padding: 20px 10px; }
+  .assist .lado img { width: 90%; }
+  .assist .corpo { padding: 18px; font-size: 13px; color: #222; display: flex; flex-direction: column; min-height: 210px; }
+  .assist .corpo b { font-size: 16px; margin-bottom: 8px; }
+  .assist .corpo .bts { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px; }
+  .assist .corpo .bts span { border: 1px solid #ADADAD; padding: 4px 16px; font-size: 12.5px; background: #F3F3F3; }
+  .assist .corpo .bts .prim { outline: 3px solid var(--ouro); outline-offset: 2px; border-color: #0067C0; }
+
+  .problemas { background: #fff; border-radius: 22px; padding: 26px; border: 1px solid var(--borda); margin-bottom: 30px; }
+  .problemas h2 { font-size: 21px; margin-bottom: 6px; }
+  details { border-top: 1px solid #F0F2F8; padding: 14px 2px; }
+  summary { cursor: pointer; font-weight: 800; font-size: 16px; }
+  details p { color: var(--texto2); margin-top: 8px; }
+  footer { text-align: center; color: var(--texto2); font-size: 14px; padding: 10px 0 40px; }
+  footer a { margin: 0 8px; }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="container">
+    <div class="barra"><a href="inicio.html"><img src="logo-branco.png" alt="Rewards"></a><div class="sp"></div><a href="inicio.html">Início</a><a href="assinar.html">Assinar</a></div>
+    <h1>Como instalar o Rewards</h1>
+    <p>Siga os passos abaixo no computador do caixa da sua loja. Leva poucos minutos e é só uma vez: depois o Rewards se atualiza sozinho.</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="download">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg></div>
+    <div class="txt"><b id="dlTitulo">Baixe o instalador do Rewards</b><span id="dlSub">Arquivo Rewards-Instalador.exe · cerca de 48 MB</span></div>
+    <a class="btn" id="btnBaixar" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+      Baixar o Rewards
+    </a>
+  </div>
+  <div class="req"><span>Windows 10 ou 11</span><span>Internet</span><span>Código de conexão da sua loja (recebido ao assinar)</span></div>
+
+  <div class="passos">
+
+    <div class="passo"><div class="num"></div><div>
+      <h2>Abra o arquivo baixado</h2>
+      <p>Quando o download terminar, clique no arquivo <b>Rewards-Instalador.exe</b>. Ele aparece no canto de cima do navegador (ícone de seta ⬇) ou na pasta <b>Downloads</b> do computador.</p>
+    </div></div>
+
+    <div class="passo"><div class="num"></div><div>
+      <h2>Se o Windows mostrar um aviso azul, libere a instalação</h2>
+      <p>Pode aparecer a tela <b>"O Windows protegeu o computador"</b>. Isso é normal em programas novos e não quer dizer que há algum problema com o Rewards.</p>
+      <ol><li>Clique em <b>Mais informações</b>.</li><li>Depois clique em <b>Executar assim mesmo</b>.</li></ol>
+      <div class="figura">
+        <figure>
+          <div class="win" role="img" aria-label="Aviso do Windows com o link Mais informações destacado">
+            <h4>O Windows protegeu o computador</h4>
+            O Microsoft Defender SmartScreen impediu que um aplicativo não reconhecido fosse iniciado. A execução deste aplicativo pode colocar o computador em risco.<br><br>
+            <u>Mais informações</u>
+            <div class="rodape-win"><span class="bt">Não executar</span></div>
+          </div>
+          <figcaption>1º — clique em "Mais informações"</figcaption>
+        </figure>
+        <figure>
+          <img src="img/aviso-windows-2.png" alt="Aviso do Windows com os botões Executar assim mesmo e Não executar">
+          <figcaption>2º — clique em "Executar assim mesmo"</figcaption>
+        </figure>
+      </div>
+      <div class="dica">Se o navegador avisar que o arquivo "não é baixado com frequência", clique nos três pontinhos (…) ao lado do download e escolha <b>Manter</b>.</div>
+    </div></div>
+
+    <div class="passo"><div class="num"></div><div>
+      <h2>Clique em Instalar</h2>
+      <p>A janela de instalação do Rewards vai abrir. Clique em <b>Instalar</b> e espere alguns segundos. No final, deixe marcado <b>"Abrir o Rewards agora"</b> e clique em <b>Concluir</b>.</p>
+      <div class="figura"><figure>
+        <div class="assist" role="img" aria-label="Janela de instalação do Rewards com o botão Instalar destacado">
+          <div class="lado"><img src="logo-branco.png" alt=""></div>
+          <div class="corpo"><b>Bem-vindo ao Rewards</b>O programa de fidelidade da sua loja: cada compra vira pontos, cada ponto vira prêmio.<br><br>Clique em Instalar para começar.
+            <div class="bts"><span class="prim">Instalar</span><span>Cancelar</span></div></div>
+        </div>
+        <figcaption>O atalho <b>Rewards</b> fica na Área de Trabalho e no menu Iniciar.</figcaption>
+      </figure></div>
+    </div></div>
+
+    <div class="passo"><div class="num"></div><div>
+      <h2>Cole o código de conexão da sua loja</h2>
+      <p>Na primeira vez, o Rewards pede o <b>código de conexão</b>. Ele começa com <b>RWD1-</b> e foi mostrado na tela e enviado por e-mail quando você assinou.</p>
+      <ol><li>Copie o código (selecione e aperte <kbd>Ctrl</kbd> + <kbd>C</kbd>).</li><li>Clique no campo e cole (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li><li>Clique em <b>Conectar</b>.</li></ol>
+      <div class="figura"><figure><img src="img/conectar.png" alt="Tela do Rewards pedindo o código de conexão"></figure></div>
+      <div class="dica">Guarde o código e não compartilhe com outras pessoas: ele dá acesso aos dados da sua loja.</div>
+    </div></div>
+
+    <div class="passo"><div class="num"></div><div>
+      <h2>Entre e crie a sua senha</h2>
+      <p>No primeiro acesso, use usuário <b>admin</b> e senha <b>admin</b>. O Rewards vai pedir para você criar uma senha nova, só sua.</p>
+      <p style="margin-top:8px">Depois, em <b>Configurações › Usuários</b>, você pode criar um acesso para cada atendente.</p>
+    </div></div>
+
+    <div class="passo"><div class="num"></div><div>
+      <h2>Deixe o programa com a cara da sua loja</h2>
+      <ul>
+        <li>Em <b>Configurações</b>: nome da loja, WhatsApp, Instagram, endereço, horário, a regra de pontos (ex.: 1 ponto a cada R$ 1) e a validade dos pontos.</li>
+        <li>Em <b>Prêmios</b>: cadastre o que o cliente pode ganhar e quantos pontos vale cada prêmio.</li>
+        <li>Em <b>Configurações › Assinatura</b> está o <b>link de consulta</b> dos seus clientes. Mande para eles no WhatsApp ou imprima no balcão.</li>
+      </ul>
+      <div class="ok">Pronto! Agora é só lançar a primeira compra em <b>Lançar compra</b>. 🎉</div>
+    </div></div>
+
+    <div class="passo"><div class="num"></div><div>
+      <h2>Tem mais computadores na loja?</h2>
+      <p>Repita os passos 1 a 4 em cada computador, usando o <b>mesmo código</b>. Todos passam a ver os mesmos clientes e pontos. Cada plano tem um número de computadores (Básico 1, Médio 2, Pro 3 ou mais).</p>
+      <p style="margin-top:8px">Perdeu o código? Num computador que já usa o Rewards, abra <b>Configurações › Banco de dados</b> e clique em <b>Copiar código de conexão</b>.</p>
+    </div></div>
+  </div>
+
+  <div class="problemas">
+    <h2>Algum problema?</h2>
+    <details><summary>O download não começou</summary><p>Clique no botão <b>Baixar o Rewards</b> no alto desta página. Se o navegador bloquear, procure o download no ícone de seta ⬇ e escolha <b>Manter</b>.</p></details>
+    <details><summary>O antivírus bloqueou o instalador</summary><p>Alguns antivírus desconfiam de qualquer programa novo. Abra o antivírus, procure o Rewards-Instalador.exe na quarentena e marque como confiável (ou "permitir"). Depois abra o instalador de novo.</p></details>
+    <details><summary>Aparece "código inválido" ao conectar</summary><p>Confira se copiou o código inteiro, desde o <b>RWD1-</b> até o último caractere, sem espaços no começo ou no fim.</p></details>
+    <details><summary>Aparece que o plano já está com todos os computadores em uso</summary><p>Num computador que já usa o Rewards, vá em <b>Configurações › Assinatura</b> e remova o computador que não é mais usado. Ou mude para um plano com mais computadores.</p></details>
+    <details><summary>Não consigo conectar (sem internet)</summary><p>O Rewards precisa de internet para funcionar. Confira se o computador está conectado e tente de novo.</p></details>
+  </div>
+</main>
+
+<footer><a href="inicio.html">Início</a> · <a href="assinar.html">Assinar o Rewards</a> · <a href="termos.html">Termos e privacidade</a></footer>
+
+<script>
+(function () {
+  const CFG = window.REWARDS || {};
+  const url = CFG.DOWNLOAD_URL || "https://github.com/royalparafusos/rewardspublico/releases/latest/download/Rewards-Instalador.exe";
+  const btn = document.getElementById("btnBaixar");
+  btn.href = url;
+  // Veio do botão "Baixar": começa o download sozinho e deixa o passo a passo na tela
+  if (new URLSearchParams(location.search).get("baixar") === "1") {
+    setTimeout(() => {
+      const f = document.createElement("iframe");
+      f.style.display = "none"; f.src = url; document.body.appendChild(f);
+      document.getElementById("dlTitulo").textContent = "Seu download começou";
+      document.getElementById("dlSub").textContent = "Não começou? Clique no botão ao lado. Enquanto baixa, siga os passos abaixo.";
+      btn.lastChild.textContent = " Baixar de novo";
+    }, 700);
+    history.replaceState(null, "", location.pathname);
+  }
+})();
+</script>
+</body>
+</html>

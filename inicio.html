@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1A3F">
+<title>Rewards — programa de fidelidade para a sua loja</title>
+<meta name="description" content="Cada compra vira pontos, cada ponto vira prêmio. Programa de fidelidade para lojas físicas: balcão no Windows e saldo no celular do cliente. 14 dias grátis.">
+<meta property="og:title" content="Rewards — programa de fidelidade para a sua loja">
+<meta property="og:description" content="Cada compra vira pontos, cada ponto vira prêmio. 14 dias grátis.">
+<meta property="og:image" content="img/painel.jpg">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="config.js"></script>
+<style>
+  :root { --noite: #0B1A3F; --marinho: #1B2A5A; --azul: #2340C9; --roxo: #5B2BD6; --ouro: #FDB913; --ouro2: #F59E0B;
+          --texto: #0F1B3D; --texto2: #5F6987; --fundo: #F5F7FC; --verde: #0E8A55; --borda: #E3E7F2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--texto); background: #fff; line-height: 1.5; }
+  a { color: inherit; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 14px; padding: 15px 24px; font-weight: 800; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-ouro { background: linear-gradient(90deg, var(--ouro), var(--ouro2)); color: var(--noite); box-shadow: 0 10px 26px rgba(245,158,11,.35); }
+  .btn-vidro { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+  .btn-azul { background: var(--marinho); color: #fff; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* topo */
+  header.nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+  .nav .container { display: flex; align-items: center; gap: 28px; height: 78px; }
+  .nav img { height: 34px; }
+  .nav .links { display: flex; gap: 24px; margin-left: 18px; }
+  .nav .links a { color: #D6DDF7; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .nav .links a:hover { color: #fff; }
+  .nav .sp { flex: 1; }
+  .nav .btn { padding: 10px 18px; font-size: 14.5px; border-radius: 12px; }
+  @media (max-width: 860px) { .nav .links { display: none; } .nav .btn-vidro { display: none; } }
+
+  /* hero */
+  .hero { background: radial-gradient(1200px 600px at 85% 10%, rgba(91,43,214,.55), transparent 60%), linear-gradient(140deg, var(--noite) 0%, #13246E 55%, #1E36B0 100%);
+          color: #fff; padding: 140px 0 0; overflow: hidden; position: relative; }
+  .hero .container { display: grid; grid-template-columns: 1.02fr 1fr; gap: 40px; align-items: center; }
+  .selo { display: inline-flex; gap: 8px; align-items: center; background: rgba(253,185,19,.14); color: var(--ouro); border: 1px solid rgba(253,185,19,.35);
+          padding: 7px 14px; border-radius: 30px; font-weight: 800; font-size: 13.5px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.06; letter-spacing: -1.2px; margin: 20px 0 18px; }
+  .hero h1 em { font-style: normal; color: var(--ouro); }
+  .hero p.lead { color: #D2DAF6; font-size: 19px; max-width: 540px; }
+  .hero .acoes { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+  .hero .mini { color: #AFBBE6; font-size: 13.5px; margin-top: 14px; }
+  .vitrine { position: relative; padding-bottom: 40px; }
+  .notebook { background: #0A1330; border-radius: 16px 16px 6px 6px; padding: 10px 10px 0; box-shadow: 0 40px 80px rgba(0,0,0,.45); transform: perspective(1600px) rotateY(-8deg) rotateX(4deg); transform-origin: left center; }
+  .notebook img { width: 100%; display: block; border-radius: 8px 8px 0 0; }
+  .notebook::after { content: ""; display: block; height: 14px; margin: 0 -26px; background: linear-gradient(#2A3458, #141B36); border-radius: 0 0 14px 14px; }
+  .celular { position: absolute; right: -6px; bottom: 6px; width: 190px; background: #0A1330; border-radius: 30px; padding: 9px; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .tela { background: #F3F5FA; border-radius: 23px; overflow: hidden; color: var(--texto); font-size: 11px; }
+  .tela .t-topo { background: linear-gradient(135deg, var(--noite), var(--roxo)); color: #fff; padding: 16px 14px 34px; }
+  .tela .t-topo small { color: #C9D2F2; }
+  .tela .t-topo b { display: block; font-size: 13px; margin-top: 2px; }
+  .tela .saldo { background: #fff; margin: -24px 10px 0; border-radius: 16px; padding: 12px; box-shadow: 0 8px 18px rgba(15,27,61,.12); }
+  .tela .saldo small { color: var(--texto2); font-weight: 700; }
+  .tela .saldo strong { display: block; font-size: 26px; color: var(--marinho); line-height: 1.1; }
+  .tela .saldo span { color: var(--verde); font-weight: 800; font-size: 10px; }
+  .tela .premio { display: flex; align-items: center; gap: 8px; background: #fff; margin: 8px 10px; border-radius: 12px; padding: 8px; }
+  .tela .premio i { width: 30px; height: 30px; border-radius: 9px; background: #FFF3CC; display: grid; place-items: center; font-style: normal; font-size: 15px; }
+  .tela .premio b { flex: 1; font-size: 10.5px; }
+  .tela .premio em { font-style: normal; font-weight: 800; color: var(--roxo); font-size: 10px; }
+  .tela .rodape { height: 14px; }
+  @media (max-width: 960px) { .hero .container { grid-template-columns: 1fr; } .vitrine { margin-top: 20px; } .notebook { transform: none; } .celular { width: 150px; right: 0; } }
+
+  /* faixa */
+  .faixa { background: var(--fundo); padding: 22px 0; border-bottom: 1px solid var(--borda); }
+  .faixa .container { display: flex; gap: 12px 30px; flex-wrap: wrap; justify-content: center; color: var(--texto2); font-weight: 700; font-size: 14.5px; }
+  .faixa span::before { content: "•"; color: var(--ouro2); margin-right: 8px; }
+
+  section { padding: 90px 0; }
+  .titulo { text-align: center; max-width: 720px; margin: 0 auto 50px; }
+  .titulo small { color: var(--roxo); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; font-size: 13px; }
+  .titulo h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.8px; line-height: 1.15; margin: 10px 0 12px; }
+  .titulo p { color: var(--texto2); font-size: 17.5px; }
+
+  /* como funciona */
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: p; }
+  .passo { background: var(--fundo); border-radius: 22px; padding: 30px 26px; position: relative; }
+  .passo::before { counter-increment: p; content: counter(p); position: absolute; top: 24px; right: 24px; font-size: 44px; font-weight: 900; color: #E2E7F5; line-height: 1; }
+  .passo .ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; margin-bottom: 18px; }
+  .passo h3 { font-size: 20px; margin-bottom: 8px; }
+  .passo p { color: var(--texto2); }
+  @media (max-width: 820px) { .passos { grid-template-columns: 1fr; } }
+
+  /* recursos */
+  .recursos-bg { background: var(--fundo); }
+  .recursos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .recurso { background: #fff; border-radius: 20px; padding: 26px; border: 1px solid var(--borda); }
+  .recurso .ic { font-size: 26px; }
+  .recurso h3 { font-size: 17.5px; margin: 12px 0 6px; }
+  .recurso p { color: var(--texto2); font-size: 15px; }
+  @media (max-width: 900px) { .recursos { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .recursos { grid-template-columns: 1fr; } }
+
+  /* celular do cliente */
+  .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .dupla h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.8px; line-height: 1.15; margin: 10px 0 16px; }
+  .dupla small { color: var(--roxo); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; font-size: 13px; }
+  .lista { list-style: none; margin-top: 20px; }
+  .lista li { padding: 9px 0 9px 34px; position: relative; color: #2A3557; font-size: 16.5px; }
+  .lista li::before { content: "✓"; position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: #E2F7EC; color: var(--verde); font-weight: 900; display: grid; place-items: center; font-size: 13px; }
+  .palco { background: linear-gradient(140deg, var(--noite), #1E36B0); border-radius: 28px; padding: 46px; display: grid; place-items: center; }
+  .palco .celular { position: static; width: 250px; }
+  .palco .tela { font-size: 13px; }
+  .palco .tela .saldo strong { font-size: 34px; }
+  @media (max-width: 860px) { .dupla { grid-template-columns: 1fr; } }
+
+  /* planos */
+  .planos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+  .plano { border: 1.5px solid var(--borda); border-radius: 24px; padding: 30px 26px; display: flex; flex-direction: column; position: relative; background: #fff; }
+  .plano.dest { border: 2.5px solid var(--ouro); box-shadow: 0 20px 40px rgba(253,185,19,.18); }
+  .plano .tag { position: absolute; top: -13px; left: 26px; background: var(--ouro); color: var(--noite); font-weight: 800; font-size: 11.5px; padding: 5px 12px; border-radius: 20px; }
+  .plano h3 { font-size: 21px; }
+  .plano .preco { font-size: 40px; font-weight: 900; color: var(--marinho); margin: 10px 0 0; letter-spacing: -1px; }
+  .plano .preco span { font-size: 15px; color: var(--texto2); font-weight: 700; letter-spacing: 0; }
+  .plano .anual { color: var(--verde); font-weight: 700; font-size: 13.5px; }
+  .plano ul { list-style: none; margin: 18px 0 24px; flex: 1; }
+  .plano li { padding: 8px 0 8px 24px; position: relative; border-top: 1px solid #F0F2F8; font-size: 15px; color: #2A3557; }
+  .plano li::before { content: "✓"; position: absolute; left: 0; color: var(--verde); font-weight: 900; }
+  .plano .btn { justify-content: center; }
+  .obs { text-align: center; color: var(--texto2); margin-top: 22px; font-size: 14.5px; }
+  @media (max-width: 900px) { .planos { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
+
+  /* perguntas */
+  .faq { max-width: 780px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--borda); padding: 18px 4px; }
+  summary { cursor: pointer; font-weight: 800; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 24px; color: var(--roxo); line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--texto2); margin-top: 10px; font-size: 16px; }
+
+  /* final */
+  .final { background: linear-gradient(140deg, var(--noite), #13246E 60%, var(--roxo)); color: #fff; text-align: center; border-radius: 30px; padding: 64px 26px; }
+  .final h2 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.8px; }
+  .final p { color: #D2DAF6; font-size: 18px; margin: 12px 0 28px; }
+  .final .acoes { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  footer { padding: 40px 0; color: var(--texto2); font-size: 14px; }
+  footer .container { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  footer img { height: 26px; }
+  footer .sp { flex: 1; }
+  footer a { text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="container">
+  <img src="logo-branco.png" alt="Rewards">
+  <nav class="links"><a href="#como-funciona">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#perguntas">Dúvidas</a></nav>
+  <div class="sp"></div>
+  <a class="btn btn-vidro" href="como-instalar.html?baixar=1">Baixar</a>
+  <a class="btn btn-ouro" href="assinar.html">Teste grátis</a>
+</div></header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="selo">★ 14 dias grátis · sem cartão de crédito</span>
+      <h1>Seus clientes voltam mais. <em>Cada compra vira pontos.</em></h1>
+      <p class="lead">O programa de fidelidade feito para a loja de bairro: você lança a compra no balcão em segundos e o cliente acompanha o saldo e os prêmios pelo celular.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="assinar.html">Começar 14 dias grátis</a>
+        <a class="btn btn-vidro" href="como-instalar.html?baixar=1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          Baixar o Rewards
+        </a>
+      </div>
+      <p class="mini">Para Windows 10 e 11 · Instala em menos de 1 minuto</p>
+    </div>
+    <div class="vitrine">
+      <div class="notebook"><img src="img/painel.jpg" alt="Painel do Rewards com clientes, pontos emitidos e maiores saldos"></div>
+      <div class="celular" aria-hidden="true"><div class="tela">
+        <div class="t-topo"><small>Olá,</small><b>Ana 👋</b></div>
+        <div class="saldo"><small>Seus pontos</small><strong>1.140</strong><span>R$ 1.140 em compras</span></div>
+        <div class="premio"><i>☕</i><b>Caneca</b><em>100 pts</em></div>
+        <div class="premio"><i>🧢</i><b>Boné da loja</b><em>200 pts</em></div>
+        <div class="rodape"></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa"><div class="container">
+  <span>Materiais de construção</span><span>Mercados</span><span>Farmácias</span><span>Pet shops</span><span>Lojas de roupas</span><span>Autopeças</span>
+</div></div>
+
+<section id="como-funciona">
+  <div class="container">
+    <div class="titulo"><small>Como funciona</small><h2>Simples para você, viciante para o cliente</h2>
+      <p>Nada de cartão de papel ou planilha. O Rewards cuida dos pontos, da validade e dos prêmios.</p></div>
+    <div class="passos">
+      <div class="passo"><div class="ic" style="background:#E8EBFF">🛒</div><h3>O cliente compra</h3><p>No caixa, você digita o CPF e o valor. Os pontos entram na hora, pela regra que você escolher (ex.: 1 ponto a cada R$ 1).</p></div>
+      <div class="passo"><div class="ic" style="background:#FFF3CC">📱</div><h3>Acompanha no celular</h3><p>O cliente abre o link da sua loja e vê o saldo, o extrato e os prêmios. Sem baixar aplicativo.</p></div>
+      <div class="passo"><div class="ic" style="background:#E2F7EC">🎁</div><h3>Troca por prêmio</h3><p>Juntou pontos? Troca por produtos ou desconto no balcão. E volta para juntar de novo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" class="recursos-bg">
+  <div class="container">
+    <div class="titulo"><small>Recursos</small><h2>Tudo o que um programa de pontos precisa</h2></div>
+    <div class="recursos">
+      <div class="recurso"><div class="ic">⚡</div><h3>Lançamento em segundos</h3><p>Tela feita para o balcão: CPF, valor e pronto. Cadastro do cliente novo ali mesmo.</p></div>
+      <div class="recurso"><div class="ic">🎁</div><h3>Catálogo de prêmios</h3><p>Monte os prêmios com foto e pontos, ou ofereça desconto em reais. Você decide.</p></div>
+      <div class="recurso"><div class="ic">💬</div><h3>WhatsApp com um clique</h3><p>Mensagem pronta com o saldo e os pontos que vão vencer, para trazer o cliente de volta à loja.</p></div>
+      <div class="recurso"><div class="ic">🖥️</div><h3>Vários computadores</h3><p>Caixa, balcão e escritório vendo os mesmos clientes e pontos, em tempo real.</p></div>
+      <div class="recurso"><div class="ic">🔗</div><h3>Integração com o Bling</h3><p>Usa o Bling? As vendas viram pontos automaticamente pelo CPF do cliente.</p></div>
+      <div class="recurso"><div class="ic">📊</div><h3>Painel da loja</h3><p>Quem são seus melhores clientes, quantos pontos foram emitidos e quanto voltou em compras.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container dupla">
+    <div class="palco"><div class="celular"><div class="tela">
+      <div class="t-topo"><small>Mercado Bom Preço</small><b>Olá, Ana 👋</b></div>
+      <div class="saldo"><small>Seus pontos</small><strong>1.140</strong><span>⚠ 120 pontos vencem em 12 dias</span></div>
+      <div class="premio"><i>☕</i><b>Caneca personalizada</b><em>100 pts</em></div>
+      <div class="premio"><i>🧢</i><b>Boné da loja</b><em>200 pts</em></div>
+      <div class="premio"><i>🧰</i><b>Kit chaves de fenda</b><em>350 pts</em></div>
+      <div class="premio"><i>💵</i><b>Vale-compras R$ 50</b><em>500 pts</em></div>
+      <div class="rodape"></div>
+    </div></div></div>
+    <div>
+      <small>Para o seu cliente</small>
+      <h2>Os pontos no celular, sem baixar nada</h2>
+      <p style="color:var(--texto2);font-size:17.5px">Cada loja tem o seu link. O cliente entra com o CPF e o final do celular e vê tudo, no iPhone ou Android.</p>
+      <ul class="lista">
+        <li>Saldo, extrato e pontos que vão vencer</li>
+        <li>Prêmios com foto e quantos pontos faltam</li>
+        <li>Botão de "adicionar à tela inicial", como um app</li>
+        <li>WhatsApp, endereço e horário da sua loja</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="planos" class="recursos-bg">
+  <div class="container">
+    <div class="titulo"><small>Planos</small><h2>Comece grátis, pague quando gostar</h2><p>14 dias grátis em qualquer plano. Depois, Pix, boleto ou cartão. Cancele quando quiser.</p></div>
+    <div class="planos" id="listaPlanos"></div>
+    <p class="obs">No plano anual você ganha 2 meses grátis. Precisa de mais computadores? No Pro, cada computador extra custa <span id="pcExtra">R$ 9,90</span>/mês.</p>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="container">
+    <div class="titulo"><small>Dúvidas</small><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Preciso de internet para usar?</summary><p>Sim. Os dados ficam na nuvem, por isso todos os computadores da loja e o celular do cliente veem os mesmos pontos na hora. Uma internet comum de loja é suficiente.</p></details>
+      <details><summary>Funciona em qual computador?</summary><p>Em qualquer computador com Windows 10 ou 11. A instalação leva menos de um minuto e o programa se atualiza sozinho.</p></details>
+      <details><summary>O cliente precisa baixar aplicativo?</summary><p>Não. Ele abre o link da sua loja no navegador do celular e, se quiser, adiciona o atalho na tela inicial.</p></details>
+      <details><summary>Como funciona o teste grátis?</summary><p>Você usa todos os recursos por 14 dias sem pagar nada e sem cadastrar cartão. A primeira cobrança só chega depois do teste, e você escolhe pagar por Pix, boleto ou cartão.</p></details>
+      <details><summary>Posso cancelar quando quiser?</summary><p>Sim, sem multa. O acesso continua até o fim do período já pago.</p></details>
+      <details><summary>Os dados dos meus clientes ficam seguros?</summary><p>Sim. Cada loja só enxerga os próprios clientes, e o cliente só vê o saldo dele, com o CPF e o final do celular.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="final">
+      <h2>Faça seus clientes voltarem</h2>
+      <p>Teste grátis por 14 dias. Em 5 minutos sua loja já está pontuando.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="assinar.html">Começar 14 dias grátis</a>
+        <a class="btn btn-vidro" href="como-instalar.html?baixar=1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          Baixar o Rewards
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container">
+  <img src="logo.png" alt="Rewards"><span>Programa de fidelidade para lojas</span>
+  <div class="sp"></div>
+  <a href="como-instalar.html">Como instalar</a><a href="termos.html">Termos e privacidade</a><a href="assinar.html">Assinar</a>
+</div></footer>
+
+<script>
+(function () {
+  const CFG = window.REWARDS || {};
+  const moeda = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  let planos = [
+    { codigo: "BASICO", nome: "Básico", max_pcs: 1, max_clientes: 200, preco_mensal: 24.90, preco_anual: 249.00, preco_pc_extra: null },
+    { codigo: "MEDIO", nome: "Médio", max_pcs: 2, max_clientes: 1000, preco_mensal: 34.90, preco_anual: 349.00, preco_pc_extra: null },
+    { codigo: "PRO", nome: "Pro", max_pcs: 3, max_clientes: null, preco_mensal: 59.90, preco_anual: 599.00, preco_pc_extra: 9.90 },
+  ];
+  function desenhar() {
+    document.getElementById("listaPlanos").innerHTML = planos.map((p) => {
+      const dest = p.codigo === "MEDIO";
+      const itens = [
+        p.max_pcs + (p.max_pcs === 1 ? " computador" : " computadores"),
+        p.max_clientes ? "Até " + Number(p.max_clientes).toLocaleString("pt-BR") + " clientes" : "Clientes ilimitados",
+        "Página de pontos para o cliente", "Prêmios e mensagens no WhatsApp", "Integração com o Bling",
+      ];
+      return '<div class="plano' + (dest ? " dest" : "") + '">' + (dest ? '<span class="tag">MAIS ESCOLHIDO</span>' : "") +
+        "<h3>" + p.nome + '</h3><div class="preco">' + moeda(p.preco_mensal) + '<span>/mês</span></div><div class="anual">ou ' + moeda(p.preco_anual) + " por ano</div><ul>" +
+        itens.map((i) => "<li>" + i + "</li>").join("") + '</ul><a class="btn ' + (dest ? "btn-ouro" : "btn-azul") + '" href="assinar.html?plano=' + p.codigo + '">Testar grátis</a></div>';
+    }).join("");
+    const pro = planos.find((p) => p.preco_pc_extra);
+    if (pro) document.getElementById("pcExtra").textContent = moeda(pro.preco_pc_extra);
+  }
+  desenhar();
+  if (CFG.SUPABASE_URL && CFG.SUPABASE_KEY) {
+    const h = { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY };
+    fetch(String(CFG.SUPABASE_URL).replace(/\/$/, "") + "/rest/v1/rpc/planos_publicos", { method: "POST", headers: h, body: "{}" })
+      .then((r) => r.ok ? r.json() : null).then((p) => { if (Array.isArray(p) && p.length) { planos = p; desenhar(); } }).catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

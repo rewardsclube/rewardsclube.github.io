@@ -13,6 +13,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Rewards — Seus pontos</title>
 <script src="config.js"></script>
+<script>
+  // Sem loja no link (nem guardada no aparelho): quem chegou aqui é visitante → página de apresentação do Rewards
+  (function () {
+    var loja = new URLSearchParams(location.search).get("loja");
+    try { loja = loja || localStorage.getItem("rewards.loja"); } catch (e) {}
+    if (!loja) location.replace("inicio.html");
+  })();
+</script>
 <style>
   :root {
     --azul: #2340C9; --roxo: #5B2BD6; --magenta: #A0279E; --ouro: #FFC933; --ouro2: #F59E0B;

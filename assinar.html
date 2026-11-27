@@ -80,7 +80,7 @@
 <div class="demo oculto" id="demo">Página em implantação: a assinatura ainda não está ligada ao sistema de pagamento.</div>
 
 <header class="topo">
-  <img src="logo-branco.png" alt="Rewards">
+  <a href="inicio.html"><img src="logo-branco.png" alt="Rewards"></a>
   <h1>Programa de fidelidade para a sua loja, pronto em 5 minutos</h1>
   <p>Cada compra vira pontos. Cada ponto vira prêmio. Seus clientes voltam mais vezes e acompanham o saldo pelo celular.</p>
   <span class="selo">14 dias grátis · cancele quando quiser</span>
@@ -119,7 +119,7 @@
     <div class="codigo" id="okCodigo"></div>
     <button class="copiar" id="btnCopiar" type="button">Copiar código</button>
     <ol class="passos">
-      <li><a id="okDownload" href="#" target="_blank">Baixe o instalador do Rewards</a> no computador do caixa (Windows) e clique em <b>Instalar</b>.</li>
+      <li><a id="okDownload" href="como-instalar.html?baixar=1" target="_blank">Baixe o instalador do Rewards</a> no computador do caixa (Windows) e clique em <b>Instalar</b>. Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações › Executar assim mesmo</b>. <a href="como-instalar.html" target="_blank">Ver passo a passo com imagens</a></li>
       <li>Ao abrir, cole o código acima e clique em <b>Conectar</b>.</li>
       <li>Entre com usuário <b>admin</b> e senha <b>admin</b> e crie sua senha.</li>
       <li>Em <b>Configurações</b>, ajuste a regra de pontos e cadastre seus prêmios.</li>
@@ -243,7 +243,6 @@
     $("okLoja").textContent = j.loja;
     $("okVenc").textContent = String(j.primeiro_vencimento).split("-").reverse().join("/");
     $("okCodigo").textContent = j.codigo;
-    $("okDownload").href = CFG.DOWNLOAD_URL || "#";
     if (j.link_cliente) { $("okLink").href = j.link_cliente; $("okLink").textContent = j.link_cliente; } else $("okLinkLi").classList.add("oculto");
     $("etapaPlanos").classList.add("oculto");
     $("etapaPronto").classList.remove("oculto");

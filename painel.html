@@ -247,7 +247,10 @@
   }
 
   function mostrarCodigo(alvo, codigo, l, link) {
-    const msg = "Olá! Este é o código de conexão do Rewards da " + l.nome + ". Cole no programa ao abrir:\n\n" + codigo + (link ? "\n\nLink para seus clientes: " + link : "");
+    const site = (CFG.SITE_CLIENTE || "").replace(/\/?$/, "/");
+    const msg = "Olá! Este é o código de conexão do Rewards da " + l.nome + ". Cole no programa ao abrir:\n\n" + codigo +
+      (site ? "\n\nPara instalar (passo a passo com imagens): " + site + "como-instalar.html" : "") +
+      (link ? "\n\nLink para seus clientes: " + link : "");
     const zap = String(l.telefone || "").replace(/\D/g, "");
     alvo.innerHTML = '<div class="codigo">' + esc(codigo) + '</div><div class="botoes"><button class="btn" id="btnCopiarCod">Copiar código</button>' +
       (zap ? '<a class="btn ouro" style="text-decoration:none" target="_blank" href="https://wa.me/55' + zap + "?text=" + encodeURIComponent(msg) + '">Enviar no WhatsApp</a>' : "") + "</div>";
