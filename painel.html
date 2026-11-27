@@ -136,7 +136,12 @@
   async function chamar(corpo) {
     const h = { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, "x-admin-senha": senha };
     if (String(CFG.SUPABASE_KEY).startsWith("eyJ")) h.Authorization = "Bearer " + CFG.SUPABASE_KEY;
-    const r = await fetch(String(CFG.SUPABASE_URL).replace(/\/$/, "") + "/functions/v1/admin", { method: "POST", headers: h, body: JSON.stringify(corpo) });
+    let r;
+    try {
+      r = await fetch(String(CFG.SUPABASE_URL).replace(/\/$/, "") + "/functions/v1/admin", { method: "POST", headers: h, body: JSON.stringify(corpo) });
+    } catch (e) {
+      throw new Error("Não consegui falar com a função \"admin\" do Supabase. Confira se ela foi publicada com esse nome e se o \"Verify JWT\" dela está desligado.");
+    }
     const j = await r.json().catch(() => ({ ok: false, erro: "Resposta inválida (" + r.status + ")" }));
     if (r.status === 401) { sair(); throw new Error("Senha incorreta."); }
     if (!j.ok) throw new Error(j.erro || "Erro");
