@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A5A">
+<meta name="description" content="Rewards: programa de fidelidade para a sua loja. Cada compra vira pontos, cada ponto vira prêmio. 14 dias grátis.">
+<link rel="icon" href="icone-192.png">
+<title>Assine o Rewards — programa de fidelidade para lojas</title>
+<script src="config.js"></script>
+<style>
+  :root { --noite: #0B1A3F; --marinho: #1B2A5A; --azul: #2340C9; --roxo: #5B2BD6; --ouro: #FDB913; --ouro2: #F59E0B;
+          --texto: #0F1B3D; --texto2: #5F6987; --fundo: #F3F5FA; --verde: #0E8A55; --vermelho: #C62F3A; --borda: #DDE2EF; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--fundo); color: var(--texto); }
+  .oculto { display: none !important; }
+  .topo { background: linear-gradient(135deg, var(--noite) 0%, #1E36B0 60%, var(--roxo) 100%); color: #fff; padding: 28px 20px 120px; text-align: center; position: relative; overflow: hidden; }
+  .topo::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: rgba(255,255,255,.06); right: -120px; top: -160px; }
+  .topo img { height: 56px; position: relative; }
+  .topo h1 { font-size: clamp(26px, 4.5vw, 38px); margin: 26px auto 10px; max-width: 760px; line-height: 1.15; position: relative; }
+  .topo p { color: #D6DDF7; font-size: 17px; max-width: 620px; margin: 0 auto; line-height: 1.5; position: relative; }
+  .topo .selo { display: inline-block; margin-top: 18px; background: var(--ouro); color: var(--noite); font-weight: 800; border-radius: 30px; padding: 8px 16px; font-size: 14px; position: relative; }
+  .wrap { max-width: 1040px; margin: -84px auto 0; padding: 0 16px 60px; position: relative; }
+
+  .periodo { display: flex; justify-content: center; margin-bottom: 18px; }
+  .periodo div { background: #fff; border-radius: 40px; padding: 5px; display: flex; gap: 4px; box-shadow: 0 6px 20px rgba(15,27,61,.10); }
+  .periodo button { border: 0; background: none; padding: 10px 20px; border-radius: 30px; font-weight: 800; font-size: 14px; color: var(--texto2); cursor: pointer; }
+  .periodo button.ativo { background: var(--marinho); color: #fff; }
+  .periodo small { color: var(--ouro2); font-weight: 800; margin-left: 4px; }
+  .periodo button.ativo small { color: var(--ouro); }
+
+  .planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+  .plano { background: #fff; border-radius: 22px; padding: 26px 24px; box-shadow: 0 10px 30px rgba(15,27,61,.08); border: 2.5px solid transparent;
+           cursor: pointer; transition: .15s; position: relative; display: flex; flex-direction: column; }
+  .plano:hover { transform: translateY(-2px); }
+  .plano.escolhido { border-color: var(--ouro); box-shadow: 0 14px 34px rgba(253,185,19,.25); }
+  .plano .tag { position: absolute; top: -12px; right: 20px; background: var(--ouro); color: var(--noite); font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 20px; letter-spacing: .5px; }
+  .plano h3 { font-size: 20px; }
+  .plano .preco { font-size: 36px; font-weight: 900; margin: 12px 0 2px; color: var(--marinho); }
+  .plano .preco span { font-size: 15px; font-weight: 700; color: var(--texto2); }
+  .plano .equiv { color: var(--verde); font-size: 13px; font-weight: 700; min-height: 18px; }
+  .plano ul { list-style: none; margin: 16px 0 6px; flex: 1; }
+  .plano li { padding: 7px 0 7px 26px; position: relative; font-size: 14.5px; color: #2A3557; border-top: 1px solid #F0F2F8; }
+  .plano li::before { content: "✓"; position: absolute; left: 2px; color: var(--verde); font-weight: 900; }
+  .extra { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; font-weight: 700; color: #2A3557; }
+  .extra button { width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid var(--borda); background: #F7F8FC; font-size: 18px; font-weight: 800; cursor: pointer; color: var(--marinho); }
+  .extra b { min-width: 18px; text-align: center; }
+
+  .form { background: #fff; border-radius: 22px; padding: 26px; box-shadow: 0 10px 30px rgba(15,27,61,.08); margin-top: 26px; }
+  .form h2 { font-size: 21px; margin-bottom: 4px; }
+  .sub { color: var(--texto2); font-size: 14.5px; line-height: 1.5; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  @media (max-width: 640px) { .grade { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: #47506E; margin: 16px 0 6px; }
+  input[type=text], input[type=email], input[type=tel] { width: 100%; font-size: 16px; padding: 13px 15px; border-radius: 13px; border: 1.5px solid var(--borda); background: #F7F8FC; color: var(--texto); outline: none; }
+  input:focus { border-color: var(--roxo); background: #fff; box-shadow: 0 0 0 4px rgba(91,43,214,.12); }
+  .aceite { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 14px; color: #2A3557; }
+  .aceite input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--marinho); flex: none; }
+  .aceite a { color: var(--azul); }
+  .resumo { margin-top: 18px; background: #F4F6FC; border-radius: 14px; padding: 14px 16px; font-size: 14.5px; line-height: 1.6; }
+  .resumo b { color: var(--marinho); }
+  .btn { width: 100%; margin-top: 18px; border: 0; border-radius: 15px; padding: 17px; font-size: 17px; font-weight: 800; color: var(--noite); cursor: pointer;
+         background: linear-gradient(90deg, var(--ouro), var(--ouro2)); box-shadow: 0 8px 20px rgba(245,158,11,.3); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .erro { color: var(--vermelho); font-size: 14px; margin-top: 12px; font-weight: 600; min-height: 18px; }
+  .seguro { color: var(--texto2); font-size: 12.5px; margin-top: 12px; text-align: center; }
+
+  .pronto { background: #fff; border-radius: 22px; padding: 30px 26px; box-shadow: 0 10px 30px rgba(15,27,61,.08); max-width: 720px; margin: 0 auto; }
+  .pronto h2 { font-size: 26px; color: var(--marinho); }
+  .codigo { margin: 12px 0; background: #0F1B3D; color: #FFE08A; font-family: Consolas, monospace; font-size: 13px; padding: 16px; border-radius: 14px; word-break: break-all; line-height: 1.5; }
+  .copiar { border: 0; background: var(--marinho); color: #fff; font-weight: 800; padding: 11px 18px; border-radius: 12px; cursor: pointer; font-size: 14px; }
+  .passos { margin: 22px 0 0 20px; line-height: 1.7; font-size: 15px; color: #2A3557; }
+  .passos li { margin-bottom: 8px; }
+  .passos a { color: var(--azul); font-weight: 700; }
+  .aviso { margin-top: 18px; background: #FFF6DA; color: #7A5300; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
+  .demo { background: #FFF3CC; color: #7A5300; text-align: center; font-size: 13px; padding: 8px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="demo oculto" id="demo">Página em implantação: a assinatura ainda não está ligada ao sistema de pagamento.</div>
+
+<header class="topo">
+  <img src="logo-branco.png" alt="Rewards">
+  <h1>Programa de fidelidade para a sua loja, pronto em 5 minutos</h1>
+  <p>Cada compra vira pontos. Cada ponto vira prêmio. Seus clientes voltam mais vezes e acompanham o saldo pelo celular.</p>
+  <span class="selo">14 dias grátis · cancele quando quiser</span>
+</header>
+
+<main class="wrap">
+  <section id="etapaPlanos">
+    <div class="periodo"><div>
+      <button type="button" id="btnMensal" class="ativo">Mensal</button>
+      <button type="button" id="btnAnual">Anual <small>2 meses grátis</small></button>
+    </div></div>
+    <div class="planos" id="planos"></div>
+
+    <form class="form" id="form" novalidate>
+      <h2>Seus dados</h2>
+      <p class="sub">Comece agora. A primeira cobrança só vem depois dos 14 dias grátis, e você escolhe pagar por Pix, boleto ou cartão.</p>
+      <div class="grade">
+        <div><label for="nome_loja">Nome da loja</label><input type="text" id="nome_loja" maxlength="80" placeholder="Ex.: Mercado Bom Preço" required></div>
+        <div><label for="responsavel">Seu nome</label><input type="text" id="responsavel" maxlength="80" placeholder="Nome completo" required></div>
+        <div><label for="documento">CPF ou CNPJ</label><input type="tel" id="documento" maxlength="18" placeholder="000.000.000-00" required></div>
+        <div><label for="telefone">Celular (WhatsApp)</label><input type="tel" id="telefone" maxlength="16" placeholder="(00) 00000-0000" required></div>
+        <div style="grid-column: 1 / -1"><label for="email">E-mail</label><input type="email" id="email" maxlength="120" placeholder="voce@sualoja.com.br" required></div>
+      </div>
+      <label class="aceite"><input type="checkbox" id="aceite"> <span>Li e aceito os <a href="termos.html" target="_blank">termos de uso e a política de privacidade</a> do Rewards.</span></label>
+      <div class="resumo" id="resumo"></div>
+      <button class="btn" id="btnAssinar" type="submit">Começar meus 14 dias grátis</button>
+      <div class="erro" id="erro"></div>
+      <p class="seguro">🔒 Pagamento processado pelo Asaas. O Rewards não guarda dados de cartão.</p>
+    </form>
+  </section>
+
+  <section id="etapaPronto" class="pronto oculto">
+    <h2>Pronto! <span id="okLoja"></span> já está no Rewards 🎉</h2>
+    <p class="sub" style="margin-top:8px">Seu teste grátis vai até <b id="okVenc"></b>. A primeira fatura chega no seu e-mail perto dessa data.</p>
+    <p style="margin-top:20px;font-weight:800">Seu código de conexão</p>
+    <div class="codigo" id="okCodigo"></div>
+    <button class="copiar" id="btnCopiar" type="button">Copiar código</button>
+    <ol class="passos">
+      <li><a id="okDownload" href="#" target="_blank">Baixe e instale o Rewards</a> no computador do caixa (Windows).</li>
+      <li>Ao abrir, cole o código acima e clique em <b>Conectar</b>.</li>
+      <li>Entre com usuário <b>admin</b> e senha <b>admin</b> e crie sua senha.</li>
+      <li>Em <b>Configurações</b>, ajuste a regra de pontos e cadastre seus prêmios.</li>
+      <li id="okLinkLi">Envie para seus clientes o link de consulta: <a id="okLink" href="#" target="_blank"></a></li>
+    </ol>
+    <div class="aviso"><b>Guarde este código.</b> Ele também foi enviado para o seu e-mail. Use o mesmo código em todos os computadores da loja
+      e não compartilhe com outras pessoas: ele dá acesso aos dados da sua loja.</div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const CFG = window.REWARDS || {};
+  const $ = (id) => document.getElementById(id);
+  const moeda = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_KEY;
+  if (DEMO) $("demo").classList.remove("oculto");
+
+  // preços padrão (substituídos pelos do banco quando a página está ligada)
+  let planos = [
+    { codigo: "BASICO", nome: "Básico", max_pcs: 1, max_clientes: 200, preco_mensal: 24.90, preco_anual: 249.00, preco_pc_extra: null },
+    { codigo: "MEDIO", nome: "Médio", max_pcs: 2, max_clientes: 1000, preco_mensal: 34.90, preco_anual: 349.00, preco_pc_extra: null },
+    { codigo: "PRO", nome: "Pro", max_pcs: 3, max_clientes: null, preco_mensal: 59.90, preco_anual: 599.00, preco_pc_extra: 9.90 },
+  ];
+  const params = new URLSearchParams(location.search);
+  let anual = params.get("periodo") === "anual", escolhido = (params.get("plano") || "MEDIO").toUpperCase(), extras = 0;
+
+  function cabecalhos() {
+    const h = { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY };
+    if (String(CFG.SUPABASE_KEY).startsWith("eyJ")) h.Authorization = "Bearer " + CFG.SUPABASE_KEY;
+    return h;
+  }
+  const base = () => String(CFG.SUPABASE_URL).replace(/\/$/, "");
+
+  async function carregarPlanos() {
+    if (DEMO) return;
+    try {
+      const r = await fetch(base() + "/rest/v1/rpc/planos_publicos", { method: "POST", headers: cabecalhos(), body: "{}" });
+      if (r.ok) { const p = await r.json(); if (Array.isArray(p) && p.length) { planos = p; desenhar(); } }
+    } catch (e) { /* segue com os preços padrão */ }
+  }
+
+  function valor(p) {
+    const extra = p.preco_pc_extra ? Number(p.preco_pc_extra) * extras * (anual ? 10 : 1) : 0;
+    return (anual ? Number(p.preco_anual) : Number(p.preco_mensal)) + extra;
+  }
+
+  function desenhar() {
+    $("btnMensal").classList.toggle("ativo", !anual);
+    $("btnAnual").classList.toggle("ativo", anual);
+    $("planos").innerHTML = planos.map((p) => {
+      const itens = [
+        p.max_pcs + (p.max_pcs === 1 ? " computador" : " computadores") + (p.preco_pc_extra ? " (+ extras)" : ""),
+        p.max_clientes ? "Até " + Number(p.max_clientes).toLocaleString("pt-BR") + " clientes" : "Clientes ilimitados",
+        "Página de pontos no celular do cliente",
+        "Catálogo de prêmios e descontos",
+        "Mensagens prontas no WhatsApp",
+        "Integração com o Bling",
+      ];
+      const sel = p.codigo === escolhido;
+      const v = valor(p);
+      const equiv = anual ? "equivale a " + moeda(v / 12) + "/mês" : "";
+      const extra = p.preco_pc_extra && sel ? '<div class="extra">Computadores extras: <button type="button" data-extra="-1">−</button><b>' + extras +
+        '</b><button type="button" data-extra="1">+</button><span class="sub">' + moeda(p.preco_pc_extra * (anual ? 10 : 1)) + (anual ? "/ano" : "/mês") + ' cada</span></div>' : "";
+      return '<div class="plano' + (sel ? " escolhido" : "") + '" data-plano="' + p.codigo + '">' + (p.codigo === "MEDIO" ? '<span class="tag">MAIS ESCOLHIDO</span>' : "") +
+        "<h3>" + esc(p.nome) + '</h3><div class="preco">' + moeda(v) + "<span>" + (anual ? "/ano" : "/mês") + '</span></div><div class="equiv">' + equiv +
+        "</div><ul>" + itens.map((i) => "<li>" + esc(i) + "</li>").join("") + "</ul>" + extra + "</div>";
+    }).join("");
+    const p = planos.find((x) => x.codigo === escolhido) || planos[0];
+    $("resumo").innerHTML = "Plano <b>" + esc(p.nome) + "</b>" + (extras && p.preco_pc_extra ? " + " + extras + " computador(es) extra" : "") +
+      " · <b>" + moeda(valor(p)) + (anual ? " por ano" : " por mês") + "</b><br>Hoje você não paga nada: 14 dias grátis para testar.";
+  }
+
+  $("planos").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-extra]");
+    if (b) { extras = Math.max(0, Math.min(10, extras + Number(b.dataset.extra))); desenhar(); return; }
+    const c = e.target.closest("[data-plano]");
+    if (c && c.dataset.plano !== escolhido) { escolhido = c.dataset.plano; if (escolhido !== "PRO") extras = 0; desenhar(); }
+  });
+  $("btnMensal").onclick = () => { anual = false; desenhar(); };
+  $("btnAnual").onclick = () => { anual = true; desenhar(); };
+
+  // máscaras
+  $("documento").addEventListener("input", (e) => {
+    const d = e.target.value.replace(/\D/g, "").slice(0, 14);
+    e.target.value = d.length <= 11
+      ? d.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2")
+      : d.replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1/$2").replace(/(\d{4})(\d)/, "$1-$2");
+  });
+  $("telefone").addEventListener("input", (e) => {
+    const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+    e.target.value = d.length > 10 ? d.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, "($1) $2-$3") : d.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, "($1) $2-$3").replace(/^(\d{0,2})$/, "$1");
+  });
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("erro").textContent = "";
+    const dados = {
+      nome_loja: $("nome_loja").value.trim(), responsavel: $("responsavel").value.trim(), email: $("email").value.trim(),
+      documento: $("documento").value, telefone: $("telefone").value, plano: escolhido,
+      periodicidade: anual ? "ANUAL" : "MENSAL", pcs_extras: escolhido === "PRO" ? extras : 0, aceite: $("aceite").checked,
+    };
+    if (!dados.nome_loja || !dados.responsavel || !dados.email || !dados.documento || !dados.telefone) { $("erro").textContent = "Preencha todos os campos."; return; }
+    if (!dados.aceite) { $("erro").textContent = "Para continuar, aceite os termos de uso."; return; }
+    if (DEMO) { $("erro").textContent = "A assinatura ainda está em implantação. Volte em breve!"; return; }
+    $("btnAssinar").disabled = true; $("btnAssinar").textContent = "Criando sua loja...";
+    try {
+      const r = await fetch(base() + "/functions/v1/assinar", { method: "POST", headers: cabecalhos(), body: JSON.stringify(dados) });
+      const j = await r.json().catch(() => ({}));
+      if (!j.ok) { $("erro").textContent = j.erro || "Não foi possível concluir agora. Tente de novo em instantes."; return; }
+      mostrarPronto(j);
+    } catch (err) {
+      $("erro").textContent = "Sem conexão no momento. Tente de novo em instantes.";
+    } finally {
+      $("btnAssinar").disabled = false; $("btnAssinar").textContent = "Começar meus 14 dias grátis";
+    }
+  });
+
+  function mostrarPronto(j) {
+    $("okLoja").textContent = j.loja;
+    $("okVenc").textContent = String(j.primeiro_vencimento).split("-").reverse().join("/");
+    $("okCodigo").textContent = j.codigo;
+    $("okDownload").href = CFG.DOWNLOAD_URL || "#";
+    if (j.link_cliente) { $("okLink").href = j.link_cliente; $("okLink").textContent = j.link_cliente; } else $("okLinkLi").classList.add("oculto");
+    $("etapaPlanos").classList.add("oculto");
+    $("etapaPronto").classList.remove("oculto");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("btnCopiar").onclick = async () => {
+    try { await navigator.clipboard.writeText($("okCodigo").textContent); $("btnCopiar").textContent = "Copiado ✓"; }
+    catch (e) { const s = document.createRange(); s.selectNode($("okCodigo")); getSelection().removeAllRanges(); getSelection().addRange(s); }
+  };
+
+  desenhar();
+  carregarPlanos();
+})();
+</script>
+</body>
+</html>
