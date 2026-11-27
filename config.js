@@ -8,8 +8,8 @@ window.REWARDS = {
   SUPABASE_URL: "https://asqalcwpaxwctcvrfzut.supabase.co",
   SUPABASE_KEY: "sb_publishable_Ggh1SteFuKAp5oLfWhnpNQ_O82wS6Om",
   // Link para baixar o instalador do Rewards (aparece depois que o lojista assina)
-  DOWNLOAD_URL: "https://github.com/royalparafusos/rewardspublico/releases/latest/download/Rewards-Instalador.exe",
+  DOWNLOAD_URL: "https://github.com/rewardsclube/rewardsclube.github.io/releases/latest/download/Rewards-Instalador.exe",
   // Endereço deste site (para montar o link de consulta de cada loja)
-  SITE_CLIENTE: "https://royalparafusos.github.io/rewardspublico/"
+  SITE_CLIENTE: "https://rewardsclube.github.io/"
   // Nome, WhatsApp, Instagram, endereço e horário de cada loja vêm do programa (Configurações).
 };
