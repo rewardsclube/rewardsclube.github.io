@@ -5,8 +5,8 @@
 //  Enquanto SUPABASE_URL estiver vazio, o app mostra "em implantação".
 // =====================================================================
 window.REWARDS = {
-  SUPABASE_URL: "",
-  SUPABASE_KEY: "",
+  SUPABASE_URL: "https://asqalcwpaxwctcvrfzut.supabase.co",
+  SUPABASE_KEY: "sb_publishable_Ggh1SteFuKAp5oLfWhnpNQ_O82wS6Om",
   // Link para baixar o instalador do Rewards (aparece depois que o lojista assina)
   DOWNLOAD_URL: "https://github.com/royalparafusos/rewardspublico/raw/main/Instalador-Rewards.zip",
   // Endereço deste site (para montar o link de consulta de cada loja)
