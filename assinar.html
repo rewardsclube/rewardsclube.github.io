@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B2A5A">
-<meta name="description" content="Rewards: programa de fidelidade para a sua loja. Cada compra vira pontos, cada ponto vira prêmio. 7 dias grátis.">
+<meta name="description" content="Rewards: programa de fidelidade para a sua loja. Cada compra vira pontos, cada ponto vira prêmio. 14 dias grátis.">
 <link rel="icon" href="icone-192.png">
 <title>Assine o Rewards — programa de fidelidade para lojas</title>
 <script src="config.js"></script>
@@ -84,7 +84,7 @@
   <a href="inicio.html"><img src="logo-branco.png" alt="Rewards"></a>
   <h1>Programa de fidelidade para a sua loja, pronto em 5 minutos</h1>
   <p>Cada compra vira pontos. Cada ponto vira prêmio. Seus clientes voltam mais vezes e acompanham o saldo pelo celular.</p>
-  <span class="selo">7 dias grátis · cancele quando quiser</span>
+  <span class="selo">14 dias grátis · cancele quando quiser</span>
 </header>
 
 <main class="wrap">
@@ -97,7 +97,7 @@
 
     <form class="form" id="form" novalidate>
       <h2>Seus dados</h2>
-      <p class="sub">Comece agora. A primeira cobrança só vem depois dos 7 dias grátis, e você escolhe pagar por Pix, boleto ou cartão.</p>
+      <p class="sub">Comece agora. A primeira cobrança só vem depois dos 14 dias grátis, e você escolhe pagar por Pix, boleto ou cartão.</p>
       <div class="grade">
         <div><label for="nome_loja">Nome da loja</label><input type="text" id="nome_loja" maxlength="80" placeholder="Ex.: Mercado Bom Preço" required></div>
         <div><label for="responsavel">Seu nome</label><input type="text" id="responsavel" maxlength="80" placeholder="Nome completo" required></div>
@@ -107,7 +107,7 @@
       </div>
       <label class="aceite"><input type="checkbox" id="aceite"> <span>Li e aceito os <a href="termos.html" target="_blank">termos de uso e a política de privacidade</a> do Rewards.</span></label>
       <div class="resumo" id="resumo"></div>
-      <button class="btn" id="btnAssinar" type="submit">Começar meus 7 dias grátis</button>
+      <button class="btn" id="btnAssinar" type="submit">Começar meus 14 dias grátis</button>
       <div class="erro" id="erro"></div>
       <p class="seguro">🔒 Pagamento processado pelo Asaas. O Rewards não guarda dados de cartão.</p>
     </form>
@@ -192,7 +192,7 @@
     }).join("");
     const p = planos.find((x) => x.codigo === escolhido) || planos[0];
     $("resumo").innerHTML = "Plano <b>" + esc(p.nome) + "</b>" + (extras && p.preco_pc_extra ? " + " + extras + " computador(es) extra" : "") +
-      " · <b>" + moeda(valor(p)) + (anual ? " por ano" : " por mês") + "</b><br>Hoje você não paga nada: 7 dias grátis para testar.";
+      " · <b>" + moeda(valor(p)) + (anual ? " por ano" : " por mês") + "</b><br>Hoje você não paga nada: 14 dias grátis para testar.";
   }
 
   $("planos").addEventListener("click", (e) => {
@@ -236,7 +236,7 @@
     } catch (err) {
       $("erro").textContent = "Sem conexão no momento. Tente de novo em instantes.";
     } finally {
-      $("btnAssinar").disabled = false; $("btnAssinar").textContent = "Começar meus 7 dias grátis";
+      $("btnAssinar").disabled = false; $("btnAssinar").textContent = "Começar meus 14 dias grátis";
     }
   });
 
