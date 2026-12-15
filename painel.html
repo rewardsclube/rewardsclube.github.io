@@ -128,6 +128,7 @@
     </div>
     <div class="lista" id="lista"></div>
     <section class="visitas" id="visitas"></section>
+    <section class="visitas" id="seguranca"></section>
   </main>
 </section>
 
@@ -207,8 +208,24 @@
         (l.asaas_assinatura ? "<div>" + moeda(l.valor) + "<br><small>Asaas</small></div>" : "<div>—<br><small>sem cobrança</small></div>") + "</div>").join("")
         : '<div class="vazio">Nenhuma loja aqui.</div>');
     desenharVisitas();
+    desenharSeguranca();
   }
 
+
+  const NOMES_EV = { admin_ok: "Ação no painel", admin_falha: "Senha errada no painel", admin_bloqueado: "Painel bloqueado (muitas senhas erradas)",
+    consulta_bloqueada: "Consulta de pontos bloqueada (tentativas em massa)", assinatura_bloqueada: "Cadastro bloqueado (excesso de tentativas)" };
+  function desenharSeguranca() {
+    const s = dados.seguranca; if (!s) { $("seguranca").innerHTML = ""; return; }
+    const quando = (t) => new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    const alerta = s.falhas_24h > 0 || s.bloqueios_7d > 0;
+    $("seguranca").innerHTML = "<h2>Segurança</h2>" +
+      '<div class="vgrade"><div class="vcaixa"><h3>Últimos eventos</h3>' +
+      (s.ultimos_acessos.length ? '<table class="tab">' + s.ultimos_acessos.map((e) => "<tr><td>" + esc(NOMES_EV[e.evento] || e.evento) + (e.detalhe ? " · " + esc(e.detalhe) : "") + "</td><td>" + quando(e.criado_em) + "</td></tr>").join("") + "</table>"
+        : '<div style="color:var(--texto2)">Nenhum evento ainda.</div>') +
+      '</div><div class="vcaixa"><h3>Resumo</h3><div class="funil">' +
+      "<div>Senhas erradas no painel (24 h)<b>" + s.falhas_24h + "</b></div><div>Bloqueios automáticos (7 dias)<b>" + s.bloqueios_7d + "</b></div>" +
+      '<div style="background:' + (alerta ? "#FFF4E5" : "#EAF7EE") + '">' + (alerta ? "⚠️ Teve tentativa estranha. Se não foi você, troque a ADMIN_SENHA." : "✅ Nada de estranho.") + "</div></div></div></div>";
+  }
   const NOMES_PAG = { inicio: "Página inicial", assinar: "Assinar", "como-instalar": "Como instalar", termos: "Termos", index: "Consulta do cliente" };
   function desenharVisitas() {
     const v = dados.visitas; if (!v) { $("visitas").innerHTML = ""; return; }

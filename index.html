@@ -297,6 +297,7 @@
       const r = await consultar(cpf, cel);
       if (r && r.implantacao) { $("erro").textContent = "O Rewards está em implantação. Em breve você poderá consultar seus pontos aqui!"; return; }
       if (r && (r.semLoja || r.motivo === "LOJA")) { $("erro").textContent = "Este link não está completo. Peça para a loja o link do programa de pontos."; return; }
+      if (r && r.motivo === "BLOQUEADO") { $("erro").textContent = "Muitas tentativas seguidas. Por segurança, aguarde 15 minutos e tente de novo."; return; }
       if (!r || !r.ok) { $("erro").textContent = "Não encontramos seu cadastro com esses dados. Confira ou fale com a loja."; return; }
       if ($("lembrar").checked) guardar(CHAVE, { cpf, cel });
       mostrar(r);
